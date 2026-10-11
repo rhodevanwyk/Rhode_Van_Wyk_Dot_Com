@@ -29,11 +29,11 @@ export default function MiniAbout() {
         {/* BUTTONS */}
         <div className="mini-about__actions">
           <a href="#projects" className="mini-about__button">
-            VIEW WORK
+            VIEW MY WORK
           </a>
 
           <a href="#contact" className="mini-about__button">
-            CONTACT
+            CONTACT ME
           </a>
         </div>
 

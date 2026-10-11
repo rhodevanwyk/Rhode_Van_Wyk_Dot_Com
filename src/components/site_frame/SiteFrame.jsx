@@ -2,16 +2,16 @@ import "./site-frame.css";
 
 const topNavigation = [
   { label: "HOME", href: "#home", variant: "purple" },
-  { label: "ABOUT", href: "#about", variant: "yellow" },
-  { label: "PROJECTS", href: "#projects", variant: "purple" },
+  { label: "DESIGN", href: "#projects", variant: "yellow" },
+  { label: "DEV", href: "#projects", variant: "purple" },
   { label: "SKILLS", href: "#skills", variant: "yellow" },
 ];
 
 const bottomNavigation = [
-  { label: "PIECES", href: "#art", variant: "purple" },
+  { label: "ABOUT", href: "#about", variant: "purple" },
   { label: "CAREER", href: "#career", variant: "yellow" },
-  { label: "CONTACT", href: "#contact", variant: "purple" },
-  { label: "FOOTER", href: "#footer", variant: "yellow" },
+  { label: "ART", href: "#art", variant: "purple" },
+  { label: "CONTACT", href: "#contact", variant: "yellow" },
 ];
 
 const socialLinks = {

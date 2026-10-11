@@ -1,0 +1,449 @@
+/* =========================================================
+   PROJECTS
+   ========================================================= */
+
+.projects {
+  --projects-black: var(--color-black);
+  --projects-white: var(--color-white);
+  --projects-yellow: var(--color-yellow);
+
+  --projects-frame: var(--frame-size-desktop);
+  --projects-word-size: clamp(11rem, 35vw, 42rem);
+  --projects-gap: var(--space-3);
+  --projects-header-height: clamp(240px, 34vw, 520px);
+  --projects-outline-stroke: 3px;
+
+  display: grid;
+
+  grid-template-columns:
+    var(--projects-frame)
+    minmax(0, 1fr)
+    var(--projects-frame);
+
+  grid-template-rows:
+    var(--projects-frame)
+    minmax(0, 1fr)
+    var(--projects-frame);
+
+  grid-template-areas:
+    "top top top"
+    "left content right"
+    "bottom bottom bottom";
+
+  width: 100%;
+  min-height: fit-content;
+
+  background: var(--projects-white);
+  color: var(--projects-black);
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   MAIN PROJECTS CONTENT
+   ========================================================= */
+
+.projects__content {
+  grid-area: content;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.projects__header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: var(--projects-header-height);
+
+  background: var(--projects-white);
+
+  overflow: hidden;
+
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   LARGE WORK WORDMARK
+   ========================================================= */
+
+.projects__wordmark {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  white-space: nowrap;
+
+  pointer-events: none;
+}
+
+.projects__word {
+  position: absolute;
+
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: var(--projects-word-size);
+  font-weight: 400;
+  line-height: 0.72;
+
+  user-select: none;
+}
+
+.projects__word--solid {
+  z-index: 1;
+
+  color: var(--projects-black);
+}
+
+.projects__word--outline {
+  z-index: 0;
+
+  color: transparent;
+
+  -webkit-text-stroke: var(--projects-outline-stroke) var(--projects-black);
+  text-stroke: var(--projects-outline-stroke) var(--projects-black);
+}
+
+.projects__word--left {
+  left: -10vw;
+}
+
+.projects__word--right {
+  right: -10vw;
+}
+
+
+/* =========================================================
+   YELLOW PROJECTS STRIP
+   ========================================================= */
+
+.projects__title-strip {
+  position: relative;
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: clamp(64px, 7vw, 104px);
+
+  padding-inline: var(--space-3);
+
+  background: var(--projects-yellow);
+}
+
+.projects__title {
+  margin: 0;
+
+  color: var(--projects-black);
+
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 5rem);
+  font-weight: 400;
+  line-height: 1;
+
+  text-align: center;
+}
+
+
+/* =========================================================
+   HEADER PATTERN GRAPHICS
+   ========================================================= */
+
+.projects__pattern {
+  position: absolute;
+  z-index: 5;
+
+  top: 50%;
+
+  height: calc(var(--projects-word-size) * 0.72);
+  width: auto;
+
+  pointer-events: none;
+
+  transform: translateY(-50%);
+}
+
+.projects__pattern img {
+  display: block;
+
+  width: auto;
+  height: 100%;
+}
+
+.projects__pattern--left {
+  left: clamp(-80px, -5vw, -24px);
+}
+
+.projects__pattern--right {
+  right: clamp(-80px, -5vw, -24px);
+
+  transform: translateY(-50%) scaleX(-1);
+}
+
+
+/* =========================================================
+   GALLERY
+   ========================================================= */
+
+.projects__gallery {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--projects-gap);
+
+  width: 100%;
+
+  padding-block: var(--projects-gap);
+
+  background: var(--projects-white);
+}
+
+
+/* =========================================================
+   PROJECT ROWS
+   ========================================================= */
+
+.projects__row {
+  display: grid;
+
+  gap: var(--projects-gap);
+
+  width: 100%;
+}
+
+.projects__row--one {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.projects__row--two {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+
+  align-items: center;
+}
+
+.projects__row--three {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+
+/* =========================================================
+   PROJECT CARDS
+   ========================================================= */
+
+.projects__card {
+  width: 100%;
+
+  aspect-ratio: 4 / 3;
+
+  min-width: 0;
+
+  background: var(--projects-black);
+
+  overflow: hidden;
+}
+
+.projects__placeholder {
+  width: 100%;
+  height: 100%;
+
+  background: var(--projects-black);
+}
+
+.projects__image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+/* =========================================================
+   VIEW MORE BUTTON
+   ========================================================= */
+
+.projects__more-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  justify-self: center;
+
+  width: min(100%, clamp(104px, 11vw, 176px));
+  aspect-ratio: 1;
+
+  padding: var(--space-2);
+
+  border-radius: 50%;
+
+  background: var(--projects-black);
+  color: var(--projects-yellow);
+
+  font-family: var(--font-body);
+  font-size: var(--text-2);
+  font-weight: 600;
+  line-height: var(--leading-2);
+
+  text-align: center;
+  text-decoration: none;
+}
+
+.projects__more-button:focus-visible {
+  outline: var(--grid-unit) solid var(--projects-yellow);
+  outline-offset: var(--grid-unit);
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .projects {
+    --projects-frame: var(--frame-size-mobile);
+    --projects-word-size: clamp(9rem, 37vw, 23rem);
+    --projects-gap: var(--space-2);
+    --projects-outline-stroke: 2px;
+  }
+
+  .projects__content {
+    padding: var(--space-2);
+  }
+
+  .projects__header {
+    min-height: clamp(200px, 37vw, 360px);
+  }
+
+  .projects__word--left {
+    left: -18vw;
+  }
+
+  .projects__word--right {
+    right: -18vw;
+  }
+
+  .projects__title-strip {
+    min-height: clamp(56px, 9vw, 80px);
+  }
+
+  .projects__row--two {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .projects__more-button {
+    width: min(100%, clamp(80px, 12vw, 120px));
+    font-size: var(--text-1);
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+  .projects {
+    --projects-frame: var(--frame-size-mobile);
+    --projects-word-size: clamp(7rem, 45vw, 14rem);
+    --projects-gap: var(--space-1);
+  }
+
+  .projects__header {
+    min-height: clamp(160px, 50vw, 270px);
+  }
+
+  .projects__word--left {
+    left: -30vw;
+  }
+
+  .projects__word--right {
+    right: -30vw;
+  }
+
+  .projects__title-strip {
+    min-height: var(--space-7);
+  }
+
+  .projects__title {
+    font-size: clamp(1.65rem, 7vw, 2.5rem);
+  }
+
+  .projects__pattern--left {
+    left: -44px;
+  }
+
+  .projects__pattern--right {
+    right: -44px;
+  }
+
+  .projects__row--one {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projects__row--one .projects__card:last-child {
+    grid-column: span 2;
+  }
+
+  .projects__row--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projects__row--two .projects__more-button {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    width: clamp(112px, 34vw, 152px);
+  }
+
+  .projects__row--three {
+    grid-template-columns: 1fr;
+  }
+
+  .projects__more-button {
+    font-size: var(--text-1);
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+  .projects {
+    --projects-frame: var(--frame-size-small);
+    --projects-word-size: 6.5rem;
+  }
+
+  .projects__content {
+    padding: var(--space-2) var(--space-1);
+  }
+
+  .projects__title {
+    font-size: 1.45rem;
+  }
+
+  .projects__more-button {
+    width: 104px;
+  }
+}
