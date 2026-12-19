@@ -4,7 +4,7 @@ import ArrowImg from "../../assets/two_arrow_ill.svg";
 
 export default function MiniAbout() {
   return (
-    <section id="about" className="mini-about">
+    <section className="mini-about">
       <div className="mini-about__content">
         {/* LEFT GRAPHIC */}
         <div
@@ -28,7 +28,7 @@ export default function MiniAbout() {
 
         {/* BUTTONS */}
         <div className="mini-about__actions">
-          <a href="#projects" className="mini-about__button">
+          <a href="#des_projects" className="mini-about__button">
             VIEW MY WORK
           </a>
 

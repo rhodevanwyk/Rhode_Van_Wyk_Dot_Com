@@ -11,7 +11,7 @@
   --projects-word-size: clamp(11rem, 35vw, 42rem);
   --projects-gap: var(--space-3);
   --projects-header-height: clamp(240px, 34vw, 520px);
-  --projects-outline-stroke: 3px;
+  --projects-outline-stroke: 5px;
 
   display: grid;
 
@@ -123,11 +123,11 @@
 }
 
 .projects__word--left {
-  left: -10vw;
+  left: -30vw;
 }
 
 .projects__word--right {
-  right: -10vw;
+  right: -30vw;
 }
 
 
@@ -241,11 +241,6 @@
   align-items: center;
 }
 
-.projects__row--three {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-
 /* =========================================================
    PROJECT CARDS
    ========================================================= */
@@ -269,6 +264,15 @@
   background: var(--projects-black);
 }
 
+.projects__embed {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border: 0;
+}
+
 .projects__image {
   width: 100%;
   height: 100%;
@@ -286,6 +290,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: var(--space-1);
 
   justify-self: center;
 
@@ -296,13 +301,13 @@
 
   border-radius: 50%;
 
-  background: var(--projects-black);
-  color: var(--projects-yellow);
+  background: var(--projects-yellow);
+  color: var(--projects-black);
 
-  font-family: var(--font-body);
-  font-size: var(--text-2);
+  font-family: var(--font-display);
+  font-size: var(--text-8);
   font-weight: 600;
-  line-height: var(--leading-2);
+  line-height: 1;
 
   text-align: center;
   text-decoration: none;
@@ -311,6 +316,39 @@
 .projects__more-button:focus-visible {
   outline: var(--grid-unit) solid var(--projects-yellow);
   outline-offset: var(--grid-unit);
+}
+
+.projects__more-button--behance {
+  position: relative;
+}
+
+.projects__more-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.projects__behance-icon {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.projects__more-button--behance:hover .projects__more-label,
+.projects__more-button--behance:focus-visible .projects__more-label {
+  opacity: 0;
+}
+
+.projects__more-button--behance:hover .projects__behance-icon,
+.projects__more-button--behance:focus-visible .projects__behance-icon {
+  opacity: 1;
 }
 
 
@@ -323,7 +361,7 @@
     --projects-frame: var(--frame-size-mobile);
     --projects-word-size: clamp(9rem, 37vw, 23rem);
     --projects-gap: var(--space-2);
-    --projects-outline-stroke: 2px;
+    --projects-outline-stroke: 4px;
   }
 
   .projects__content {
@@ -352,7 +390,7 @@
 
   .projects__more-button {
     width: min(100%, clamp(80px, 12vw, 120px));
-    font-size: var(--text-1);
+    font-size: var(--text-2);
   }
 }
 
@@ -415,12 +453,8 @@
     width: clamp(112px, 34vw, 152px);
   }
 
-  .projects__row--three {
-    grid-template-columns: 1fr;
-  }
-
   .projects__more-button {
-    font-size: var(--text-1);
+    font-size: var(--text-2);
   }
 }
 

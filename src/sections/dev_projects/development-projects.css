@@ -1,0 +1,150 @@
+.projects--development {
+  --projects-yellow: var(--color-purple);
+}
+
+.projects--development .projects__title,
+.projects--development .projects__more-button {
+  color: var(--color-white);
+}
+
+.projects--development .projects__more-button:focus-visible {
+  outline-color: var(--color-white);
+}
+
+.projects--development .projects__repository-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-1);
+
+  box-sizing: border-box;
+  padding: clamp(6px, 0.8vw, 12px);
+
+  background: #000;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: clamp(0.75rem, 0.9vw, 0.875rem);
+  line-height: 1.25;
+}
+
+.projects--development .projects__repository-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.projects--development .projects__repository-github-icon {
+  flex: 0 0 auto;
+  font-size: 1rem;
+}
+
+.projects--development .projects__repository-title {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+  color: #fff;
+  font-size: clamp(0.8rem, 1vw, 1rem);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.projects--development .projects__repository-title:hover,
+.projects--development .projects__repository-links a:hover {
+  text-decoration: underline;
+}
+
+.projects--development .projects__repository-visibility {
+  flex: 0 0 auto;
+
+  padding: 1px 5px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+
+  font-size: 0.65rem;
+}
+
+.projects--development .projects__repository-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.projects--development .projects__repository-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.projects--development .projects__repository-stats,
+.projects--development .projects__repository-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-width: 0;
+  font-size: 0.7rem;
+}
+
+.projects--development .projects__repository-language {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.projects--development .projects__repository-language-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--repo-language-color);
+}
+
+.projects--development .projects__repository-links a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.projects--development .projects__repository-title:focus-visible,
+.projects--development .projects__repository-links a:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 2px;
+}
+
+.projects--development .projects__more-button--github {
+  position: relative;
+}
+
+.projects--development .projects__more-button--github .projects__more-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.projects--development .projects__github-icon {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.projects--development .projects__more-button--github:hover .projects__more-label,
+.projects--development .projects__more-button--github:focus-visible .projects__more-label {
+  opacity: 0;
+}
+
+.projects--development .projects__more-button--github:hover .projects__github-icon,
+.projects--development .projects__more-button--github:focus-visible .projects__github-icon {
+  opacity: 1;
+}

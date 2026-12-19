@@ -1,3 +1,5 @@
+import { faBehance } from "@fortawesome/free-brands-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import "./projects.css";
 
 import LeftPatternImg from "../../assets/graphic.png";
@@ -5,45 +7,45 @@ import RightPatternImg from "../../assets/graphic.png";
 
 const projects = [
   {
-    id: 1,
-    title: "Project One",
-    image: null,
+    id: "260155933",
+    title: "Behance project 260155933",
+    src: "https://www.behance.net/embed/project/260155933?ilo0=1",
   },
   {
-    id: 2,
-    title: "Project Two",
-    image: null,
+    id: "255882911",
+    title: "Behance project 255882911",
+    src: "https://www.behance.net/embed/project/255882911?ilo0=1",
   },
   {
-    id: 3,
-    title: "Project Three",
-    image: null,
+    id: "259685687",
+    title: "Behance project 259685687",
+    src: "https://www.behance.net/embed/project/259685687?ilo0=1",
   },
   {
-    id: 4,
-    title: "Project Four",
-    image: null,
+    id: "259697523",
+    title: "Behance project 259697523",
+    src: "https://www.behance.net/embed/project/259697523?ilo0=1",
   },
   {
-    id: 5,
-    title: "Project Five",
-    image: null,
+    id: "259689175",
+    title: "Behance project 259689175",
+    src: "https://www.behance.net/embed/project/259689175?ilo0=1",
   },
   {
-    id: 6,
-    title: "Project Six",
-    image: null,
+    id: "259688593",
+    title: "Behance project 259688593",
+    src: "https://www.behance.net/embed/project/259688593?ilo0=1",
   },
   {
-    id: 7,
-    title: "Project Seven",
-    image: null,
+    id: "255882415",
+    title: "Behance project 255882415",
+    src: "https://www.behance.net/embed/project/255882415?ilo0=1",
   },
 ];
 
 export default function Projects() {
   return (
-    <section id="projects" className="projects">
+    <section id="des_projects" className="projects">
       <div className="projects__content">
         {/* =====================================================
             HEADER
@@ -70,7 +72,7 @@ export default function Projects() {
           </div>
 
           <div className="projects__title-strip">
-            <h2 className="projects__title text-trim">PROJECTS</h2>
+            <h2 className="projects__title text-trim">DESIGN PROJECTS</h2>
           </div>
 
           <div
@@ -103,23 +105,23 @@ export default function Projects() {
             <ProjectCard project={projects[4]} />
 
             <a
-              className="projects__more-button"
-              href="https://www.behance.net/your-behance-username"
+              className="projects__more-button projects__more-button--behance"
+              href="https://www.behance.net/rhodevanwyk"
               target="_blank"
               rel="noreferrer"
               aria-label="View more work on Behance"
             >
-              <span>VIEW</span>
-              <span>MORE</span>
+              <span className="projects__more-label">
+                <span>VIEW</span>
+                <span>MORE</span>
+              </span>
+              <span className="projects__behance-icon" aria-hidden="true">
+                <FontAwesomeIcon icon={faBehance} />
+              </span>
             </a>
 
             <ProjectCard project={projects[5]} />
             <ProjectCard project={projects[6]} />
-          </div>
-
-          <div className="projects__row projects__row--three">
-            <ProjectCard project={projects[0]} />
-            <ProjectCard project={projects[1]} />
           </div>
         </div>
       </div>
@@ -130,7 +132,18 @@ export default function Projects() {
 function ProjectCard({ project }) {
   return (
     <article className="projects__card">
-      {project?.image ? (
+      {project?.src ? (
+        <iframe
+          className="projects__embed"
+          src={project.src}
+          title={project.title}
+          allowFullScreen
+          loading="lazy"
+          allow="clipboard-write"
+          referrerPolicy="strict-origin-when-cross-origin"
+          scrolling="no"
+        />
+      ) : project?.image ? (
         <img
           className="projects__image"
           src={project.image}

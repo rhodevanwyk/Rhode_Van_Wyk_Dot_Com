@@ -1,16 +1,25 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faBehance,
+  faFacebook,
+  faInstagram,
+  faLinkedin,
+  faTiktok,
+  faYoutube,
+} from "@fortawesome/free-brands-svg-icons";
 import "./site-frame.css";
 
 const topNavigation = [
   { label: "HOME", href: "#home", variant: "purple" },
-  { label: "DESIGN", href: "#projects", variant: "yellow" },
-  { label: "DEV", href: "#projects", variant: "purple" },
+  { label: "DESIGN", href: "#des_projects", variant: "yellow" },
+  { label: "DEV", href: "#dev_projects", variant: "purple" },
   { label: "SKILLS", href: "#skills", variant: "yellow" },
 ];
 
 const bottomNavigation = [
+  { label: "VENTURES", href: "#ventures", variant: "purple" },
+  { label: "ART", href: "#art", variant: "yellow" },
   { label: "ABOUT", href: "#about", variant: "purple" },
-  { label: "CAREER", href: "#career", variant: "yellow" },
-  { label: "ART", href: "#art", variant: "purple" },
   { label: "CONTACT", href: "#contact", variant: "yellow" },
 ];
 
@@ -19,17 +28,17 @@ const socialLinks = {
     {
       label: "Instagram",
       href: "https://instagram.com/",
-      icon: "/assets/icons/instagram.svg",
+      icon: faInstagram,
     },
     {
-      label: "GitHub",
-      href: "https://github.com/",
-      icon: "/assets/icons/github.svg",
+      label: "YouTube",
+      href: "https://youtube.com/",
+      icon: faYoutube,
     },
     {
-      label: "GitHub",
-      href: "https://github.com/",
-      icon: "/assets/icons/github.svg",
+      label: "LinkedIn",
+      href: "https://linkedin.com/",
+      icon: faLinkedin,
     },
   ],
 
@@ -37,17 +46,17 @@ const socialLinks = {
     {
       label: "TikTok",
       href: "https://tiktok.com/",
-      icon: "/assets/icons/tiktok.svg",
+      icon: faTiktok,
     },
     {
       label: "Behance",
-      href: "https://behance.net/",
-      icon: "/assets/icons/behance.svg",
+      href: "https://www.behance.net/rhodevanwyk",
+      icon: faBehance,
     },
     {
-      label: "GitHub",
-      href: "https://github.com/",
-      icon: "/assets/icons/github.svg",
+      label: "Facebook",
+      href: "https://facebook.com/",
+      icon: faFacebook,
     },
   ],
 };
@@ -88,18 +97,18 @@ function SocialRail({ side }) {
       aria-label={`${side} social links`}
     >
       <div className="site-social-rail__links">
-        {socialLinks[side].map((social, index) => (
+        {socialLinks[side].map((social) => (
           <a
-            key={`${social.label}-${index}`}
+            key={social.label}
             className="site-social-link"
             href={social.href}
             target="_blank"
             rel="noreferrer"
             aria-label={social.label}
           >
-            <img
-              src={social.icon}
-              alt={`${social.label} icon`}
+            <FontAwesomeIcon
+              icon={social.icon}
+              aria-hidden="true"
               className="site-social-link__icon"
             />
           </a>

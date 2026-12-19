@@ -159,8 +159,8 @@
 
   flex-shrink: 0;
 
-  width: var(--space-6);
-  height: var(--space-6);
+  width: var(--space-8);
+  height: var(--space-8);
 
   border-radius: 50%;
 
@@ -177,8 +177,10 @@
 .site-social-link__icon {
   display: block;
 
-  width: var(--space-3);
-  height: var(--space-3);
+  width: var(--space-4);
+  height: var(--space-4);
+
+  color: var(--color-black);
 
   object-fit: contain;
 }
@@ -216,8 +218,8 @@
   }
 
   .site-social-link__icon {
-    width: var(--space-2);
-    height: var(--space-2);
+    width: var(--space-3);
+    height: var(--space-3);
   }
 }
 
@@ -258,8 +260,8 @@
   }
 
   .site-social-link__icon {
-    width: var(--space-2);
-    height: var(--space-2);
+    width: var(--space-3);
+    height: var(--space-3);
   }
 }
 
