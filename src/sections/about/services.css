@@ -1,0 +1,54 @@
+.projects--services {
+  --projects-black: var(--color-black);
+  --projects-white: var(--color-white);
+  --projects-yellow: var(--color-yellow);
+}
+
+.projects--services .projects__title {
+  color: var(--color-black);
+}
+
+@media (min-width: 901px) {
+  .projects--services .projects__word--left {
+    left: -69vw;
+  }
+
+  .projects--services .projects__word--right {
+    right: -69vw;
+  }
+}
+
+/* =========================================================
+   SERVICE BLOCKS
+   ========================================================= */
+
+.services__blocks {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.services__block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 32px var(--space-4);
+}
+
+.services__block--white {
+  background: #ffffff;
+}
+
+.services__block--yellow {
+  background: var(--color-yellow);
+}
+
+.services__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 9rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-black);
+  text-align: center;
+}

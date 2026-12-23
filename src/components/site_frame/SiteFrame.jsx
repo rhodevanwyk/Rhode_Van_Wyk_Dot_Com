@@ -18,7 +18,7 @@ const topNavigation = [
 
 const bottomNavigation = [
   { label: "VENTURES", href: "#ventures", variant: "purple" },
-  { label: "ART", href: "#art", variant: "yellow" },
+  { label: "SERVICES", href: "#services", variant: "yellow" },
   { label: "ABOUT", href: "#about", variant: "purple" },
   { label: "CONTACT", href: "#contact", variant: "yellow" },
 ];

@@ -173,7 +173,7 @@
   position: absolute;
   z-index: 5;
 
-  top: 50%;
+  top: 45%;
 
   height: calc(var(--projects-word-size) * 0.72);
   width: auto;
@@ -349,6 +349,17 @@
 .projects__more-button--behance:hover .projects__behance-icon,
 .projects__more-button--behance:focus-visible .projects__behance-icon {
   opacity: 1;
+}
+
+
+/* =========================================================
+   DESIGN PROJECTS PATTERN POSITION (desktop)
+   ========================================================= */
+
+@media (min-width: 641px) {
+  .projects--design .projects__pattern {
+    top: 50%;
+  }
 }
 
 

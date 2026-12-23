@@ -1,11 +1,29 @@
+
 .illustration-divider {
   width: 100%;
   overflow: hidden;
+}
+
+/* Skills → Ventures divider */
+.illustration-divider--default {
   background: var(--color-black);
 }
 
-.illustration-divider img {
+.illustration-divider--default img {
   display: block;
   width: 100%;
+  height: auto;
+}
+
+/* Design projects → Dev projects divider */
+.illustration-divider--manSleeping {
+  background: #fff;
+  display: flex;
+  justify-content: center;
+}
+
+.illustration-divider--manSleeping img {
+  display: block;
+  width: 80%;
   height: auto;
 }

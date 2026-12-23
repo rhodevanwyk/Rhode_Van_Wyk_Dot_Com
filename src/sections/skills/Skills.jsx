@@ -11,6 +11,8 @@ import {
   faPhp,
   faReact,
   faWindows,
+  faDocker,
+  faBootstrap,
 } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -18,34 +20,71 @@ import {
   siGimp,
   siInkscape,
   siMysql,
+  siPostman,
+  siLaravel,
+  siWebflow,
+  siNetlify,
+  siCloudflare,
+  siVercel,
+  siTailwindcss,
+  siGoogle,
+  siZoho,
 } from "simple-icons";
 import "../des_projects/projects.css";
 import "./skills.css";
 
-const skills = [
-  { name: "Figma", icon: faFigma },
-  { name: "GIMP", simpleIcon: siGimp },
-  { name: "VS Code", customIcon: "vscode" },
-  { name: "PHP", icon: faPhp },
-  { name: "React", icon: faReact },
-  { name: "CSS", icon: faCss3Alt },
-  { name: "HTML", icon: faHtml5 },
-  { name: "GitHub", icon: faGithub },
-  { name: "GitLab", icon: faGitlab },
-  { name: "JavaScript", icon: faJs },
-  { name: "MySQL", simpleIcon: siMysql },
-  { name: "Notion", icon: faNotion },
-  { name: "Inkscape", simpleIcon: siInkscape },
-  { name: "DaVinci Resolve", simpleIcon: siDavinciresolve },
-  { name: "Microsoft Office", icon: faMicrosoft },
-  { name: "Linux", icon: faLinux },
-  { name: "Windows", icon: faWindows },
-  { name: "CLI", customIcon: "terminal" },
+// Row 1 — 6 circles
+const row1 = [
+  { name: "Figma",            icon: faFigma },
+  { name: "GIMP",             simpleIcon: siGimp },
+  { name: "VS Code",          customIcon: "vscode" },
+  { name: "Inkscape",         simpleIcon: siInkscape },
+  { name: "DaVinci Resolve",  simpleIcon: siDavinciresolve },
+  { name: "Webflow",          simpleIcon: siWebflow },
 ];
 
-const skillRows = Array.from({ length: 3 }, (_, row) =>
-  skills.slice(row * 6, row * 6 + 6),
-);
+// Row 2 — 9 circles
+const row2 = [
+  { name: "PHP",        icon: faPhp },
+  { name: "React",      icon: faReact },
+  { name: "CSS",        icon: faCss3Alt },
+  { name: "HTML",       icon: faHtml5 },
+  { name: "JavaScript", icon: faJs },
+  { name: "MySQL",      simpleIcon: siMysql },
+  { name: "Laravel",    simpleIcon: siLaravel },
+  { name: "Tailwind",   simpleIcon: siTailwindcss },
+  { name: "Bootstrap",  icon: faBootstrap },
+];
+
+// Row 3 — 6 circles
+const row3 = [
+  { name: "GitHub",    icon: faGithub },
+  { name: "GitLab",    icon: faGitlab },
+  { name: "Postman",   simpleIcon: siPostman },
+  { name: "Docker",    icon: faDocker },
+  { name: "Netlify",   simpleIcon: siNetlify },
+  { name: "Vercel",    simpleIcon: siVercel },
+];
+
+// Row 4 — 9 circles (fill empties with null)
+const row4 = [
+  { name: "Cloudflare",       simpleIcon: siCloudflare },
+  { name: "Notion",           icon: faNotion },
+  { name: "Microsoft Office", icon: faMicrosoft },
+  { name: "Linux",            icon: faLinux },
+  { name: "Windows",          icon: faWindows },
+  { name: "CLI",              customIcon: "terminal" },
+  { name: "Zurb Foundation",  customIcon: "foundation" },
+  { name: "Google Workspace", simpleIcon: siGoogle },
+  { name: "Zoho",             simpleIcon: siZoho },
+];
+
+const skillRows = [
+  { cols: 6,  skills: row1 },
+  { cols: 9,  skills: row2 },
+  { cols: 6,  skills: row3 },
+  { cols: 9,  skills: row4 },
+];
 
 export default function Skills() {
   return (
@@ -79,15 +118,20 @@ export default function Skills() {
 
         <div className="projects__gallery skills__gallery">
           <div className="skills__rows">
-            {skillRows.map((row, index) => (
-              <div className="skills__row" key={index}>
+            {skillRows.map(({ cols, skills }, rowIndex) => (
+              <div
+                className="skills__row"
+                key={rowIndex}
+                style={{ "--skills-cols": cols }}
+              >
                 <div className="skills__grid">
-                  {row.map((skill) => (
-                    <div className="skills__circle" key={skill.name}>
-                      <SkillLogo skill={skill} />
-                      <span className="skills__label">{skill.name}</span>
-                    </div>
-                  ))}
+                  {skills.map((skill, i) =>
+                    skill ? (
+                      <SkillCircle skill={skill} key={skill.name} />
+                    ) : (
+                      <div className="skills__circle skills__circle--empty" key={`empty-${rowIndex}-${i}`} aria-hidden="true" />
+                    )
+                  )}
                 </div>
               </div>
             ))}
@@ -95,6 +139,18 @@ export default function Skills() {
         </div>
       </div>
     </section>
+  );
+}
+
+function SkillCircle({ skill }) {
+  const isMicrosoft = skill.name === "Microsoft Office";
+  return (
+    <div className="skills__circle">
+      <SkillLogo skill={skill} />
+      <span className={`skills__label${isMicrosoft ? " skills__label--microsoft" : ""}`}>
+        {skill.name}
+      </span>
+    </div>
   );
 }
 
@@ -111,9 +167,10 @@ function SkillLogo({ skill }) {
   }
 
   if (skill.simpleIcon) {
+    const isGoogle = skill.name === "Google Workspace";
     return (
       <svg
-        className="skills__logo"
+        className={`skills__logo${isGoogle ? " skills__logo--google" : ""}`}
         viewBox="0 0 24 24"
         role="img"
         aria-label={skill.name}
@@ -130,6 +187,14 @@ function SkillLogo({ skill }) {
         role="img"
         aria-label={skill.name}
       />
+    );
+  }
+
+  if (skill.customIcon === "foundation") {
+    return (
+      <span className="skills__logo skills__logo--foundation" aria-label={skill.name} role="img">
+        F
+      </span>
     );
   }
 

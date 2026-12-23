@@ -9,7 +9,7 @@
 
 .skills__grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--skills-cols, 6), minmax(0, 1fr));
   gap: var(--projects-gap);
 }
 
@@ -21,6 +21,10 @@
 }
 
 .skills__circle {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -34,6 +38,9 @@
 }
 
 .skills__logo {
+  position: relative;
+  z-index: 1;
+
   display: block;
 
   width: 52%;
@@ -51,6 +58,18 @@
   mask: url("../../assets/vscode.svg") center / contain no-repeat;
 }
 
+.skills__logo--foundation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52%;
+  height: auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+  font-weight: 700;
+  color: var(--color-black);
+}
+
 .skills__logo--terminal {
   fill: none;
   stroke: currentColor;
@@ -60,6 +79,9 @@
 }
 
 .skills__label {
+  position: relative;
+  z-index: 1;
+
   max-width: 82%;
 
   color: var(--color-black);
@@ -91,4 +113,14 @@
   .skills__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* Per-skill tweaks */
+.skills__logo--google {
+  width: 36%;
+  max-height: 36%;
+}
+
+.skills__label--microsoft {
+  max-width: 68%;
 }

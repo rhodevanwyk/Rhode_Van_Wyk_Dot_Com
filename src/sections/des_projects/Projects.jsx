@@ -45,7 +45,7 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section id="des_projects" className="projects">
+    <section id="des_projects" className="projects projects--design">
       <div className="projects__content">
         {/* =====================================================
             HEADER
