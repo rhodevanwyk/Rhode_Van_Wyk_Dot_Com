@@ -116,7 +116,7 @@
 
 html {
   font-size: var(--space-2);
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 html,

@@ -1,0 +1,69 @@
+.projects--ventures {
+  --projects-black: var(--color-white);
+  --projects-white: var(--color-black);
+  --projects-yellow: var(--color-purple);
+}
+
+.projects--ventures .projects__title {
+  color: var(--color-white);
+}
+
+.ventures__overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.ventures__item {
+  display: grid;
+  grid-template-columns: clamp(32px, 4vw, 48px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  color: var(--color-white);
+}
+
+.ventures__arrows {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 2px;
+}
+
+.ventures__item p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@media (min-width: 901px) {
+  .projects--ventures .projects__word--left {
+    left: -46vw;
+  }
+
+  .projects--ventures .projects__word--right {
+    right: -46vw;
+  }
+}
+
+@media (max-width: 900px) {
+  .ventures__item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: var(--space-1);
+    padding: var(--space-2);
+  }
+}
+
+@media (max-width: 640px) {
+  .ventures__overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ventures__item {
+    grid-template-columns: 40px minmax(0, 1fr);
+    padding-inline: var(--space-2);
+  }
+}
